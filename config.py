@@ -5,7 +5,9 @@ from groq import Groq
 
 load_dotenv()
 
-api_key = os.getenv("GROQ_API_KEY")
+import streamlit as st
+
+api_key = os.getenv("GROQ_API_KEY") or st.secrets.get("GROQ_API_KEY")
 
 if not api_key:
     raise ValueError("Groq API key not found. Check your .env file.")
